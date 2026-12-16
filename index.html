@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ks-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushali Sutariya — React Native Developer & Mobile App Tech Lead</title>
+  <meta
+    name="description"
+    content="Portfolio of Khushali Sutariya — React Native Developer & Mobile App Tech Lead with 4+ years of experience shipping 22+ cross-platform Android, iOS, and Tablet apps."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Gradient Mesh & Architectural Hairline Grid -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="hairline-bg-grid" aria-hidden="true"></div>
+
+  <!-- Background Three.js Subtle Space Dust & Orbital Hairline Backdrop -->
+  <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- p5.brush.js Full-Viewport Interactive Cursor Painting Layer -->
+  <div id="brush-canvas-container" aria-hidden="true"></div>
+
+  <!-- Magnetic Hairline Cursor & Follower -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Fixed Architectural Hairline Viewport Frame -->
+  <div class="viewport-hairline-frame" aria-hidden="true">
+    <span class="frame-tick tl">+</span>
+    <span class="frame-tick tr">+</span>
+    <span class="frame-tick bl">+</span>
+    <span class="frame-tick br">+</span>
+  </div>
+
+  <!-- Floating Glassmorphic Navigation Island (Apple / Figma / Vercel Style) -->
+  <header class="nav-island-wrap">
+    <nav class="nav-island" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-badge">KS</span>
+        <span class="brand-text">
+          <strong>Khushali Sutariya</strong>
+          <small>RN Tech Lead · 4+ Yrs</small>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link is-active">About</a></li>
+        <li><a href="#spotlight" class="nav-link">Showcase</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Apps (22)</a></li>
+        <li><a href="#pipeline" class="nav-link">Pipeline</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Toggle light / dark mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-toggle-text" id="theme-toggle-text">Dark</span>
+        </button>
+
+        <a href="#contact" class="nav-cta magnetic">
+          <span>Let's Talk</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <a href="#about" class="mobile-drawer-link"><span>01</span>About</a>
+      <a href="#spotlight" class="mobile-drawer-link"><span>02</span>Showcase</a>
+      <a href="#experience" class="mobile-drawer-link"><span>03</span>Experience</a>
+      <a href="#projects" class="mobile-drawer-link"><span>04</span>Apps (22)</a>
+      <a href="#pipeline" class="mobile-drawer-link"><span>05</span>Pipeline</a>
+      <a href="#contact" class="mobile-drawer-link mobile-drawer-cta">
+        <span>Let's Talk</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== 00 / HERO BENTO STAGE ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-bento">
+          <!-- Hero Bento Card -->
+          <article class="bento-card hero-intro-card">
+            <div class="hero-top-row">
+              <span class="live-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>REMOTE-READY · ANDROID, iOS &amp; TABLET</span>
+              </span>
+            </div>
+
+            <div class="hero-main-grid">
+              <div class="hero-headline-wrap">
+                <p class="hero-greeting">Hi, I'm Khushali Sutariya</p>
+                <h1 class="hero-title">
+                  Shipping <span class="serif-italic">Cross-Platform</span>
+                  <span class="gradient-text">React Native</span> Apps at Scale.
+                </h1>
+                <p class="hero-bio">
+                  Mobile App Tech Lead with <strong>4+ years</strong> building, scaling, and
+                  shipping production Android, iOS, and Tablet applications. Owning features
+                  end to end — from UI &amp; TypeScript architecture to Firebase real-time maps,
+                  Expo EAS builds, and App Store / Google Play releases.
+                </p>
+              </div>
+
+              <div class="hero-action-panel">
+                <div class="active-role-banner">
+                  <span class="role-badge-icon" aria-hidden="true">⚡</span>
+                  <p>
+                    Currently <strong>Mobile App Tech Lead</strong> at
+                    <strong>Tedekstra Limited</strong> (July 2025 – Present · Fully Remote)
+                  </p>
+                </div>
+
+                <div class="hero-cta-row">
+                  <a href="#spotlight" class="btn-glow primary magnetic">
+                    <span>Explore Live App Showcase</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="#projects" class="btn-glow secondary magnetic">
+                    <span>Browse All 22 Apps</span>
+                  </a>
+                  <button type="button" class="btn-glow ghost" id="hero-copy-email">
+                    <span id="hero-copy-label">Copy Email</span>
+                  </button>
+                </div>
+
+                <div class="hero-direct-strip">
+                  <a href="mailto:khushalisutariya.89@gmail.com" class="direct-pill">
+                    <span class="pill-k">EMAIL</span>
+                    <span>khushalisutariya.89@gmail.com</span>
+                  </a>
+                  <a href="tel:+918401523448" class="direct-pill">
+                    <span class="pill-k">PHONE</span>
+                    <span>+91 8401523448</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Animated Metrics Row -->
+        <div class="metrics-bento-row">
+          <div class="metric-bento">
+            <div class="metric-val" data-count="22" data-suffix="+">0+</div>
+            <div class="metric-desc">Production Mobile &amp; Tablet Apps Shipped</div>
+          </div>
+          <div class="metric-bento">
+            <div class="metric-val" data-count="4" data-suffix="+ Yrs">0+ Yrs</div>
+            <div class="metric-desc">React Native CLI &amp; Expo Engineering</div>
+          </div>
+          <div class="metric-bento">
+            <div class="metric-val" data-count="100" data-suffix="%">0%</div>
+            <div class="metric-desc">End-to-End App Store &amp; Play Store Ownership</div>
+          </div>
+          <div class="metric-bento">
+            <div class="metric-val" data-count="3" data-suffix=" Platforms">0 Platforms</div>
+            <div class="metric-desc">Android · iOS · iPad / Tablet Form Factors</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KINETIC TECH MARQUEE ==================== -->
+    <section class="marquee-band" aria-label="Core Technologies">
+      <div class="marquee-track track-left">
+        <div class="marquee-group">
+          <span>REACT NATIVE CLI</span><span class="m-sep">✦</span>
+          <span>EXPO &amp; EAS BUILD</span><span class="m-sep">✦</span>
+          <span>TYPESCRIPT</span><span class="m-sep">✦</span>
+          <span>REDUX TOOLKIT</span><span class="m-sep">✦</span>
+          <span>EXPO ROUTER</span><span class="m-sep">✦</span>
+          <span>FIREBASE &amp; FCM</span><span class="m-sep">✦</span>
+          <span>ONESIGNAL</span><span class="m-sep">✦</span>
+          <span>SOCKET.IO</span><span class="m-sep">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>REACT NATIVE CLI</span><span class="m-sep">✦</span>
+          <span>EXPO &amp; EAS BUILD</span><span class="m-sep">✦</span>
+          <span>TYPESCRIPT</span><span class="m-sep">✦</span>
+          <span>REDUX TOOLKIT</span><span class="m-sep">✦</span>
+          <span>EXPO ROUTER</span><span class="m-sep">✦</span>
+          <span>FIREBASE &amp; FCM</span><span class="m-sep">✦</span>
+          <span>ONESIGNAL</span><span class="m-sep">✦</span>
+          <span>SOCKET.IO</span><span class="m-sep">✦</span>
+        </div>
+      </div>
+
+      <div class="marquee-track track-right">
+        <div class="marquee-group">
+          <span>GOOGLE MAPS API</span><span class="m-sep">◇</span>
+          <span>GOOGLE PLACES API</span><span class="m-sep">◇</span>
+          <span>NODE.JS &amp; EXPRESS</span><span class="m-sep">◇</span>
+          <span>MONGODB</span><span class="m-sep">◇</span>
+          <span>APP STORE CONNECT</span><span class="m-sep">◇</span>
+          <span>GOOGLE PLAY CONSOLE</span><span class="m-sep">◇</span>
+          <span>TESTFLIGHT</span><span class="m-sep">◇</span>
+          <span>REST APIS</span><span class="m-sep">◇</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>GOOGLE MAPS API</span><span class="m-sep">◇</span>
+          <span>GOOGLE PLACES API</span><span class="m-sep">◇</span>
+          <span>NODE.JS &amp; EXPRESS</span><span class="m-sep">◇</span>
+          <span>MONGODB</span><span class="m-sep">◇</span>
+          <span>APP STORE CONNECT</span><span class="m-sep">◇</span>
+          <span>GOOGLE PLAY CONSOLE</span><span class="m-sep">◇</span>
+          <span>TESTFLIGHT</span><span class="m-sep">◇</span>
+          <span>REST APIS</span><span class="m-sep">◇</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 / ABOUT & CORE STRENGTHS ==================== -->
+    <section id="about" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 // PROFILE</span>
+          <h2 class="section-heading">Built for <span class="serif-italic">Remote Ownership</span> &amp; Production Speed</h2>
+        </div>
+
+        <div class="about-bento-grid">
+          <article class="bento-card about-summary-card">
+            <span class="card-kicker">PROFESSIONAL SUMMARY</span>
+            <p class="about-lead" id="summary-text"></p>
+            <div class="brush-tip-note">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Move your cursor across the canvas to leave subtle <code>p5.brush.js</code> ink trails tailored to the active theme.</span>
+            </div>
+          </article>
+
+          <article class="bento-card about-strengths-card">
+            <span class="card-kicker">ADDITIONAL STRENGTHS</span>
+            <ul class="strengths-bento-list" id="strengths-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / FLAGSHIP APPS BENTO SHOWCASE ==================== -->
+    <section id="spotlight" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02 // FLAGSHIP SHOWCASE</span>
+          <h2 class="section-heading">Featured <span class="serif-italic">Mobile</span> Products</h2>
+          <p class="section-sub">Live published client applications across logistics, field engineering, fintech, B2B operations, workforce scheduling, and networking — click to open on the App Store or Google Play.</p>
+        </div>
+
+        <div class="spotlight-bento-grid" id="spotlight-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / EXPERIENCE TIMELINE ==================== -->
+    <section id="experience" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03 // CAREER TRAJECTORY</span>
+          <h2 class="section-heading">Professional <span class="serif-italic">Experience</span></h2>
+          <p class="section-sub">From intern foundations to leading multi-client React Native &amp; Expo deliveries remotely.</p>
+        </div>
+
+        <div class="timeline-stack" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / ALL 22 SHIPPED APPS ARCHIVE ==================== -->
+    <section id="projects" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">04 // COMPLETE ARCHIVE</span>
+          <h2 class="section-heading">All <span class="serif-italic">22 Shipped</span> Applications</h2>
+          <p class="section-sub">Filter by live store availability, company, or engineering domain — click any store badge to review the live listing, or click a row to inspect details.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-pill is-active" data-filter="all">All Projects (22)</button>
+          <button type="button" class="filter-pill" data-filter="live">Live on Stores (11)</button>
+          <button type="button" class="filter-pill" data-filter="tedekstra">Tedekstra Limited (14)</button>
+          <button type="button" class="filter-pill" data-filter="nichetech">NicheTech Solutions (8)</button>
+          <button type="button" class="filter-pill" data-filter="realtime">Maps &amp; Real-Time</button>
+          <button type="button" class="filter-pill" data-filter="enterprise">Workforce &amp; Ops</button>
+        </div>
+
+        <div class="archive-table" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / DELIVERY PIPELINE & TECH STACK ==================== -->
+    <section id="pipeline" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">05 // ARCHITECTURE &amp; DELIVERY</span>
+          <h2 class="section-heading">End-to-End <span class="serif-italic">Release</span> Pipeline &amp; Stack</h2>
+          <p class="section-sub">Click any stage in the mobile delivery lifecycle to inspect tooling and ownership.</p>
+        </div>
+
+        <div class="pipeline-interactive bento-card">
+          <div class="pipeline-steps" id="pipeline-steps"></div>
+          <div class="pipeline-detail-panel" id="pipeline-detail"></div>
+        </div>
+
+        <div class="skills-bento-grid" id="skills-matrix"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 / CONTACT ==================== -->
+    <section id="contact" class="page-section contact-section">
+      <div class="container">
+        <div class="contact-bento">
+          <article class="bento-card contact-left">
+            <span class="section-index">06 // CONNECT</span>
+            <h2 class="contact-title">
+              Ready to ship your next <span class="serif-italic">React Native</span> release?
+            </h2>
+            <p class="contact-copy">
+              Open for remote Mobile App Tech Lead &amp; Senior React Native Developer opportunities.
+              Let's talk architecture, cross-platform delivery, or scaling your mobile product.
+            </p>
+
+            <div class="contact-cards-stack">
+              <a href="mailto:khushalisutariya.89@gmail.com" class="contact-channel-card">
+                <span class="channel-k">DIRECT EMAIL</span>
+                <span class="channel-v">khushalisutariya.89@gmail.com</span>
+                <span class="channel-go">Open Mail ↗</span>
+              </a>
+              <a href="tel:+918401523448" class="contact-channel-card">
+                <span class="channel-k">PHONE / WHATSAPP</span>
+                <span class="channel-v">+91 8401523448</span>
+                <span class="channel-go">Call ↗</span>
+              </a>
+              <button type="button" class="contact-channel-card" id="copy-email-btn">
+                <span class="channel-k">QUICK COPY</span>
+                <span class="channel-v" id="copy-email-status">Copy Email Address</span>
+                <span class="channel-go">Copy ⎘</span>
+              </button>
+            </div>
+          </article>
+
+          <form class="bento-card contact-composer" id="contact-form">
+            <span class="card-kicker">DIRECT INQUIRY COMPOSER</span>
+            <div class="field-group">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" type="text" placeholder="e.g. Alex / Engineering Lead" required />
+            </div>
+            <div class="field-group">
+              <label for="sender-subject">Topic / Role</label>
+              <input id="sender-subject" type="text" placeholder="React Native Tech Lead Opportunity" required />
+            </div>
+            <div class="field-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" rows="4" placeholder="Tell me about your mobile app, timeline, or team..." required></textarea>
+            </div>
+            <button type="submit" class="btn-glow primary full-w magnetic">
+              <span>Launch Email Draft</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </div>
+
+        <footer class="footer-bar">
+          <span>© 2026 Khushali Sutariya — React Native Developer &amp; Mobile App Tech Lead</span>
+          <span>GSAP · Three.js · Hairline Grid · p5.brush.js</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.2/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5.brush@3.3.2/dist/p5.brush.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/brush-cursor.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
